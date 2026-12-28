@@ -520,7 +520,9 @@ export function VeloxShowcase() {
                   }}
                 >
                   <img
-                    src={t.artwork1200}
+                    src={t.artwork600}
+                    srcSet={`${t.artwork600} 600w, ${t.artwork1200} 1200w`}
+                    sizes="(max-width: 720px) 92vw, 600px"
                     alt={`${t.album} by ${t.artist}`}
                     width={600}
                     height={600}

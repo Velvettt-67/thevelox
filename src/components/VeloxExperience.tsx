@@ -197,7 +197,9 @@ export function VeloxExperience({
     const fine = window.matchMedia('(pointer: fine)').matches;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       const heroCards = gsap.utils.toArray<HTMLElement>('#hero-fan .cv');
 
@@ -206,147 +208,187 @@ export function VeloxExperience({
           c.style.transform = `rotate(${c.dataset.r ?? 0}deg)`;
         });
       } else {
-        const fan = root.querySelector<HTMLElement>('#hero-fan');
-        if (fan) gsap.set(fan, { transformPerspective: 900 });
+        // Desktop: full signature pinned choreography, parallax, and ambient idle float.
+        mm.add('(min-width: 861px) and (hover: hover) and (pointer: fine)', () => {
+          const fan = root.querySelector<HTMLElement>('#hero-fan');
+          if (fan) gsap.set(fan, { transformPerspective: 900 });
 
-        heroCards.forEach((c, i) => {
-          gsap.set(c, { rotation: Number(c.dataset.r ?? 0) });
-          gsap.from(c, {
-            y: 90,
-            opacity: 0,
-            duration: 1.2,
-            ease: 'power3.out',
-            delay: 0.15 + i * 0.12,
-            onComplete: () => {
-              gsap.to(c, {
-                y: 14,
-                duration: 3.2 + i * 0.6,
-                ease: 'sine.inOut',
-                yoyo: true,
-                repeat: -1,
-              });
-            },
+          heroCards.forEach((c, i) => {
+            gsap.set(c, { rotation: Number(c.dataset.r ?? 0) });
+            gsap.from(c, {
+              y: 60,
+              opacity: 0,
+              duration: 0.9,
+              ease: 'power3.out',
+              delay: 0.05 + i * 0.08,
+              onComplete: () => {
+                gsap.to(c, {
+                  y: 14,
+                  duration: 3.2 + i * 0.6,
+                  ease: 'sine.inOut',
+                  yoyo: true,
+                  repeat: -1,
+                });
+              },
+            });
+            gsap.to(c, {
+              yPercent: -10 * (i + 1),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#top',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            });
           });
-          gsap.to(c, {
-            yPercent: -10 * (i + 1),
+
+          gsap.from('.hero h1 .ln > span', {
+            yPercent: 110,
+            duration: 1.2,
+            ease: 'expo.out',
+            stagger: 0.12,
+          });
+
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: '#listen',
+                start: 'top top',
+                end: '+=140%',
+                scrub: 0.6,
+                pin: true,
+                refreshPriority: 3,
+              },
+            })
+            .fromTo(
+              '#listen .art',
+              { clipPath: 'inset(24% 34% 24% 34% round 30px)' },
+              { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', duration: 1 },
+            )
+            .to('.w', { opacity: 1, stagger: 0.05, ease: 'none', duration: 0.5 }, 0.25);
+
+          gsap.to('.wall', {
+            yPercent: -6,
             ease: 'none',
             scrollTrigger: {
-              trigger: '#top',
-              start: 'top top',
-              end: 'bottom top',
+              trigger: '#listen',
+              start: 'top bottom',
+              end: '+=240%',
               scrub: true,
             },
           });
-        });
 
-        gsap.from('.hero h1 .ln > span', {
-          yPercent: 110,
-          duration: 1.2,
-          ease: 'expo.out',
-          stagger: 0.12,
-        });
+          const shelfTrack = shelfTrackRef.current;
+          if (shelfTrack) {
+            const getMaxX = () => Math.max(0, shelfTrack.scrollWidth - window.innerWidth);
+            gsap.to(shelfTrack, {
+              x: () => -getMaxX(),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#shelf',
+                start: 'top top',
+                end: () => `+=${Math.max(1, getMaxX())}`,
+                pin: true,
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+                refreshPriority: 2,
+              },
+            });
+          }
 
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: '#listen',
-              start: 'top top',
-              end: '+=140%',
-              scrub: 0.6,
-              pin: true,
-              refreshPriority: 3,
-            },
-          })
-          .fromTo(
-            '#listen .art',
-            { clipPath: 'inset(24% 34% 24% 34% round 30px)' },
-            { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', duration: 1 },
-          )
-          .to('.w', { opacity: 1, stagger: 0.05, ease: 'none', duration: 0.5 }, 0.25);
+          const scFrame = root.querySelector('#vx-showcase .vx-sc-frame');
+          if (scFrame) {
+            gsap.from(scFrame, {
+              y: 36,
+              scale: 0.96,
+              opacity: 0,
+              duration: 0.95,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: '#interface', start: 'top 80%', once: true },
+            });
+            gsap.from('#vx-showcase .vx-sc-card', {
+              y: 20,
+              opacity: 0,
+              stagger: 0.08,
+              duration: 0.75,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: '#interface', start: 'top 72%', once: true },
+            });
+          }
 
-        gsap.to('.wall', {
-          yPercent: -6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#listen',
-            start: 'top bottom',
-            end: '+=240%',
-            scrub: true,
-          },
-        });
-
-        const shelfTrack = shelfTrackRef.current;
-        if (shelfTrack) {
-          const getMaxX = () => Math.max(0, shelfTrack.scrollWidth - window.innerWidth);
-          gsap.to(shelfTrack, {
-            x: () => -getMaxX(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#shelf',
-              start: 'top top',
-              end: () => `+=${Math.max(1, getMaxX())}`,
-              pin: true,
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-              refreshPriority: 2,
-            },
+          gsap.utils.toArray<HTMLElement>('.sec h2').forEach((h) => {
+            gsap.from(h, {
+              y: 36,
+              opacity: 0,
+              duration: 0.9,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: h, start: 'top 85%', once: true },
+            });
           });
-        }
 
-        const scFrame = root.querySelector('#vx-showcase .vx-sc-frame');
-        if (scFrame) {
-          gsap.from(scFrame, {
-            y: 36,
-            scale: 0.96,
+          gsap.from('.al', {
+            y: 60,
             opacity: 0,
-            duration: 0.95,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '#interface', start: 'top 80%', once: true },
-          });
-          gsap.from('#vx-showcase .vx-sc-card', {
-            y: 20,
-            opacity: 0,
-            stagger: 0.08,
-            duration: 0.75,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '#interface', start: 'top 72%', once: true },
-          });
-        }
-
-        gsap.utils.toArray<HTMLElement>('.sec h2').forEach((h) => {
-          gsap.from(h, {
-            y: 36,
-            opacity: 0,
+            stagger: 0.06,
             duration: 0.9,
             ease: 'power3.out',
-            scrollTrigger: { trigger: h, start: 'top 85%', once: true },
+            scrollTrigger: { trigger: '.alb', start: 'top 85%', once: true },
+          });
+
+          gsap.from('.wm', {
+            yPercent: 25,
+            opacity: 0,
+            duration: 1.2,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: '#launch', start: 'top 60%', once: true },
+          });
+
+          gsap.from('.pass', {
+            y: 60,
+            rotate: -4,
+            opacity: 0,
+            duration: 1.1,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#launch', start: 'top 55%', once: true },
           });
         });
 
-        gsap.from('.al', {
-          y: 60,
-          opacity: 0,
-          stagger: 0.06,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '.alb', start: 'top 85%', once: true },
-        });
-
-        gsap.from('.wm', {
-          yPercent: 25,
-          opacity: 0,
-          duration: 1.2,
-          ease: 'power4.out',
-          scrollTrigger: { trigger: '#launch', start: 'top 60%', once: true },
-        });
-
-        gsap.from('.pass', {
-          y: 60,
-          rotate: -4,
-          opacity: 0,
-          duration: 1.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#launch', start: 'top 55%', once: true },
+        // Mobile / Android / touch: no pin-jacking, no clip-path scrub, no opacity:0 hide-flash, no infinite float loops.
+        mm.add('(max-width: 860px), (hover: none), (pointer: coarse)', () => {
+          heroCards.forEach((c) => {
+            gsap.set(c, { rotation: Number(c.dataset.r ?? 0) });
+          });
+          gsap.from(heroCards, {
+            y: 16,
+            duration: 0.55,
+            ease: 'power2.out',
+            stagger: 0.05,
+            clearProps: 'y',
+          });
+          gsap.to('.w', {
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.012,
+            ease: 'power1.out',
+            scrollTrigger: { trigger: '#listen', start: 'top 82%', once: true },
+          });
+          gsap.from('#vx-showcase .vx-sc-frame', {
+            y: 18,
+            duration: 0.55,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: '#interface', start: 'top 88%', once: true },
+          });
+          gsap.utils.toArray<HTMLElement>('.sec h2').forEach((h) => {
+            gsap.from(h, {
+              y: 14,
+              duration: 0.45,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: { trigger: h, start: 'top 90%', once: true },
+            });
+          });
         });
       }
 
@@ -555,6 +597,7 @@ export function VeloxExperience({
       shelfCards.forEach((c) => c.removeEventListener('focus', onCardFocus));
       ambientIO.disconnect();
       cleanups.forEach((fn) => fn());
+      mm.revert();
       ctx.revert();
     };
   }, []);
@@ -766,9 +809,9 @@ export function VeloxExperience({
                     tracks.map((item) => (
                       <div key={`w-${rowIdx}-${copy}-${item.id}`} className="wt">
                         <img
-                          src={item.artwork600}
-                          width={600}
-                          height={600}
+                          src={item.artwork600.replace('/600x600bb.webp', '/400x400bb.webp')}
+                          width={400}
+                          height={400}
                           alt=""
                           loading="lazy"
                           decoding="async"

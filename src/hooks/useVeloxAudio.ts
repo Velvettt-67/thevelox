@@ -200,7 +200,7 @@ export function useVeloxAudio(
       const h = cv.height;
       if (!cx || !w || !h) return;
 
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const n = 48;
       const bw = w / n;
       const gap = Math.min(4 * dpr, bw * 0.3);
@@ -590,7 +590,7 @@ export function useVeloxAudio(
     const sizeCanvas = () => {
       const cv = canvasRef.current;
       if (!cv) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const r = cv.getBoundingClientRect();
       const nextW = Math.round(r.width * dpr);
       const nextH = Math.round(r.height * dpr);
