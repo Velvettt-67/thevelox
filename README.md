@@ -1,5 +1,7 @@
 # Velox website (Next.js App Router)
 
+**Live site:** https://www.thevelox.xyz/
+
 Music player launch & discovery website built with **Next.js (App Router)**, **React**, **TypeScript**, and **GSAP ScrollTrigger**, featuring real official album artwork, optical silver CD & vinyl presentations, **Velox Audio** Web Audio mastering, and an isolated Liquid Glass interface showcase.
 
 ## Commands

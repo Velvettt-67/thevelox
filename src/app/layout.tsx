@@ -17,9 +17,27 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.thevelox.xyz'),
   title: 'Velox: find your frequency',
   description:
     'Velox is a music player app built in Liquid Glass, launching soon. Explore genuine music releases from India and around the world.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Velox: find your frequency',
+    description:
+      'Velox is a music player app built in Liquid Glass, launching soon. Explore genuine music releases from India and around the world.',
+    url: 'https://www.thevelox.xyz',
+    siteName: 'Velox',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Velox: find your frequency',
+    description:
+      'Velox is a music player app built in Liquid Glass, launching soon. Explore genuine music releases from India and around the world.',
+  },
   referrer: 'strict-origin-when-cross-origin',
   formatDetection: {
     telephone: false,
