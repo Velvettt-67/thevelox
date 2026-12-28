@@ -33,7 +33,7 @@ An internet connection is required at build time for Google Fonts (`next/font/go
 - `next.config.ts`: Security response headers (`CSP`, `HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), `poweredByHeader: false`, and `*.mzstatic.com` image pattern
 
 ## Before public launch
-- Apple’s iTunes Search API terms require official store badges/links proximate to previews and visible attribution (`provided courtesy of iTunes`); previews may only be streamed to promote store items, never cached or used as independent entertainment.
-- Full-song streaming requires a licensed catalogue or authorized provider (such as Apple MusicKit or Spotify).
-- Replace `"App preview coming soon"` / feature placeholders and the early-access button with real launch assets and links.
-- Note: When deploying behind a CDN/host that supports per-request nonces, tighten `script-src` in `next.config.ts` from `'unsafe-inline'` to nonce-based CSP if desired.
+- Connect Velox to its licensed music catalogue and artwork backend (via the modular adapter in `src/lib/providers.ts`) to enable full-song playback.
+- Ensure any third-party artwork and audio previews displayed in Velox follow the active provider’s licensing and attribution terms.
+- Replace the remaining feature placeholders and the disabled early-access button with live Velox launch assets and links.
+- When deploying behind a CDN/host that supports per-request nonces, tighten `script-src` in `next.config.ts` from `'unsafe-inline'` to a nonce-based CSP if desired.
