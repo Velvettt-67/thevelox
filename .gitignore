@@ -10,3 +10,10 @@ desktop.ini
 node_modules/
 .env
 .env.*
+
+# Next.js
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts

@@ -28,7 +28,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 1rem/1.55 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 400 1rem/1.55 var(--font-instrument-sans), 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -229,7 +229,7 @@ img {
   justify-content: center;
   padding: 13px 22px;
   border-radius: 99px;
-  font: 600 .92rem 'Instrument Sans', system-ui, sans-serif;
+  font: 600 .92rem var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
   color: var(--fg);
   text-decoration: none;
   cursor: pointer;
@@ -678,7 +678,7 @@ h2 {
   z-index: 2;
   margin: 0;
   width: min(1040px, 88vw);
-  font: 400 clamp(1.5rem, 3.6vw, 3.2rem)/1.16 'Instrument Serif', Georgia, serif;
+  font: 400 clamp(1.5rem, 3.6vw, 3.2rem)/1.16 var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   letter-spacing: -.01em;
 }
 
@@ -870,7 +870,7 @@ h2 {
   border: 0;
   background: transparent;
   color: var(--mut);
-  font: 500 .84rem 'Instrument Sans', system-ui, sans-serif;
+  font: 500 .84rem var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
   padding: 8px 16px;
   border-radius: 99px;
   cursor: pointer;
@@ -1073,7 +1073,7 @@ h2 {
   border: 1px solid var(--ln);
   background: var(--g2);
   color: var(--mut);
-  font: 500 .78rem 'Instrument Sans', system-ui, sans-serif;
+  font: 500 .78rem var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
   cursor: pointer;
   transition: background-color .2s, color .2s;
 }
@@ -1253,7 +1253,7 @@ h2 {
   background: none;
   border: 0;
   padding: 6px 2px;
-  font: 500 .76rem 'Instrument Sans', system-ui, sans-serif;
+  font: 500 .76rem var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
   color: var(--ac);
   white-space: nowrap;
   cursor: pointer;

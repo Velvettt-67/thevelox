@@ -5,7 +5,7 @@
   max-width: 1260px;
   margin: 48px auto 0;
   color: #f4f7fc;
-  font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-instrument-sans), 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 .vx-sc *,
@@ -28,7 +28,7 @@
   background:
     radial-gradient(90% 80% at 50% 0%, rgba(44, 78, 148, .28), transparent 62%),
     linear-gradient(180deg, rgba(8, 14, 30, .24), rgba(8, 14, 30, .42)),
-    url("../assets/showcase/twilight-bg.jpg") center / cover no-repeat;
+    url("/assets/showcase/twilight-bg.jpg") center / cover no-repeat;
   border: 1px solid rgba(255, 255, 255, .14);
   box-shadow: 0 42px 100px -36px rgba(0, 0, 0, .82);
 }
