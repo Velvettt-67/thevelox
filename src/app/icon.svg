@@ -1,6 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0a0f1c"/>
-  <circle cx="32" cy="32" r="22" fill="#232a3a" stroke="#a9c8ff" stroke-width="2"/>
-  <circle cx="32" cy="32" r="8" fill="#a9c8ff"/>
-  <circle cx="32" cy="32" r="3" fill="#0a0f1c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="1" y="1" width="62" height="62" rx="15"/>
+    </clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ebeff6"/>
+    </linearGradient>
+    <radialGradient id="vinyl" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#2c3342"/>
+      <stop offset="46%" stop-color="#090c12"/>
+      <stop offset="74%" stop-color="#1d2330"/>
+      <stop offset="100%" stop-color="#05070b"/>
+    </radialGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#aab5c7"/>
+      <stop offset="62%" stop-color="#eef2f8"/>
+      <stop offset="100%" stop-color="#7c879b"/>
+    </linearGradient>
+    <linearGradient id="sleeve" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="28%" stop-color="#f5f7fb"/>
+      <stop offset="100%" stop-color="#dfe5f0"/>
+    </linearGradient>
+    <linearGradient id="pocketShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f1c" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#0a0f1c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <!-- Clean bright white rounded-square base (visible on both dark and light browser tabs) -->
+    <rect x="1" y="1" width="62" height="62" fill="url(#bg)"/>
+
+    <!-- Large glossy black grooved vinyl record -->
+    <circle cx="32" cy="30" r="25.5" fill="url(#vinyl)"/>
+    <circle cx="32" cy="30" r="21.6" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width=".9"/>
+    <circle cx="32" cy="30" r="17.8" fill="none" stroke="#ffffff" stroke-opacity=".11" stroke-width=".9"/>
+    <circle cx="32" cy="30" r="14" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width=".8"/>
+
+    <!-- Specular glossy reflections -->
+    <path d="M12.5 22.8 A20.8 20.8 0 0 1 25.5 10.6" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M40.5 11.4 A20.2 20.2 0 0 1 50.6 23.8" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.7" stroke-linecap="round"/>
+
+    <!-- Gleaming silver metallic hub & crisp white spindle hole -->
+    <circle cx="32" cy="30" r="10.2" fill="url(#hub)" stroke="#ffffff" stroke-opacity=".85" stroke-width=".8"/>
+    <circle cx="32" cy="30" r="4.8" fill="#090c12"/>
+    <circle cx="32" cy="30" r="2.3" fill="#ffffff"/>
+
+    <!-- Sculpted white sleeve pocket cradling the lower vinyl edge -->
+    <path d="M0 36.2 H16.5 C18.8 36.2 19.6 37.3 20.5 38.7 A13.8 13.8 0 0 0 43.5 38.7 C44.4 37.3 45.2 36.2 47.5 36.2 H64 V64 H0 Z" fill="url(#pocketShadow)" transform="translate(0 -1.2)"/>
+    <path d="M0 36.2 H16.5 C18.8 36.2 19.6 37.3 20.5 38.7 A13.8 13.8 0 0 0 43.5 38.7 C44.4 37.3 45.2 36.2 47.5 36.2 H64 V64 H0 Z" fill="url(#sleeve)"/>
+
+    <!-- Bold minimal Velox "V" monogram centered cleanly inside the sleeve pocket -->
+    <path d="M25.6 47.6 L32 58.2 L38.4 47.6" fill="none" stroke="#0c111c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Crisp outer hairline for definition on white browser tabs -->
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#c3ccdb" stroke-width="1.1"/>
 </svg>
