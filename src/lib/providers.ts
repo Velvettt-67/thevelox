@@ -18,10 +18,10 @@ interface ItunesResponse {
   results?: ItunesResult[];
 }
 
-export const safeHttps = (url?: string): string =>
+const safeHttps = (url?: string): string =>
   /^https:\/\//i.test(url ?? '') ? (url ?? '') : '';
 
-export const toWebpSize = (url: string | undefined, size: number): string => {
+const toWebpSize = (url: string | undefined, size: number): string => {
   const clean = safeHttps(url);
   return clean
     ? clean.replace(/\/\d+x\d+bb\.(jpg|jpeg|png|webp)(\?.*)?$/i, `/${size}x${size}bb.webp`)
@@ -78,7 +78,7 @@ const itunesProvider: MusicProvider = {
 
 const registry = new Map<string, MusicProvider>([[itunesProvider.id, itunesProvider]]);
 
-export interface ProviderRegistry {
+interface ProviderRegistry {
   activeId: string;
   register: (provider: MusicProvider) => void;
   get: (id?: string) => MusicProvider;

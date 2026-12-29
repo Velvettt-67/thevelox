@@ -899,7 +899,7 @@ export const TRACKS: Track[] = RAW.map((t) => ({
   availability: '30-second preview',
 }));
 
-export const TRACK_BY_ID: Record<string, Track> = Object.fromEntries(
+const TRACK_BY_ID: Record<string, Track> = Object.fromEntries(
   TRACKS.map((t) => [t.id, t]),
 );
 

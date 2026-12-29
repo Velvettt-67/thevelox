@@ -195,6 +195,9 @@ export function VeloxExperience({
 
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
+    const desktopMotion = window.matchMedia(
+      '(min-width: 861px) and (hover: hover) and (pointer: fine)',
+    ).matches;
 
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
@@ -440,7 +443,7 @@ export function VeloxExperience({
     const cleanups: Array<() => void> = [];
 
     if (fine) {
-      if (!rm) {
+      if (!rm && desktopMotion) {
         const lens = root.querySelector<HTMLElement>('.lens');
         const hero = root.querySelector<HTMLElement>('#top');
         const fan = root.querySelector<HTMLElement>('#hero-fan');
@@ -520,7 +523,7 @@ export function VeloxExperience({
         window.cancelAnimationFrame(specRaf);
       });
 
-      if (!rm) {
+      if (!rm && desktopMotion) {
         const addTilt = (target: HTMLElement, maxDeg: number) => {
           let rafId = 0;
           let pt: { x: number; y: number } | null = null;

@@ -125,6 +125,7 @@ export function useVeloxAudio(
   const [artPulse, setArtPulse] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const acRef = useRef<AudioContext | null>(null);
   const engineRef = useRef<AudioEngineNodes | null>(null);
   const listRef = useRef<Track[]>(INITIAL_TRACKS);
   const idxRef = useRef<number>(INITIAL_TRACKS.length ? 0 : -1);
@@ -181,12 +182,16 @@ export function useVeloxAudio(
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
 
-    if (!engineRef.current) {
-      // Defer full node wiring until `playing` fires so CORS fallback works cleanly.
-      return;
+    // Create and resume synchronously inside the user gesture so iOS Safari & Android Chrome don't leave audio silent.
+    if (!acRef.current || acRef.current.state === 'closed') {
+      try {
+        acRef.current = new AudioCtx({ latencyHint: 'playback' });
+      } catch {
+        acRef.current = new AudioCtx();
+      }
     }
-    if (engineRef.current.ac.state === 'suspended') {
-      engineRef.current.ac.resume().catch(() => {});
+    if (acRef.current.state === 'suspended') {
+      acRef.current.resume().catch(() => {});
     }
   }, []);
 
@@ -255,11 +260,14 @@ export function useVeloxAudio(
     }
 
     try {
-      let ac: AudioContext;
-      try {
-        ac = new AudioCtx({ latencyHint: 'playback' });
-      } catch {
-        ac = new AudioCtx();
+      let ac = acRef.current;
+      if (!ac || ac.state === 'closed') {
+        try {
+          ac = new AudioCtx({ latencyHint: 'playback' });
+        } catch {
+          ac = new AudioCtx();
+        }
+        acRef.current = ac;
       }
       if (ac.state === 'suspended') ac.resume().catch(() => {});
 
@@ -626,8 +634,11 @@ export function useVeloxAudio(
       au.removeAttribute('src');
       au.load();
       if (engineRef.current) {
-        engineRef.current.ac.close().catch(() => {});
         engineRef.current = null;
+      }
+      if (acRef.current) {
+        acRef.current.close().catch(() => {});
+        acRef.current = null;
       }
       audioRef.current = null;
     };
