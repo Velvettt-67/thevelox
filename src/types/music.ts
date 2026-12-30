@@ -1,7 +1,7 @@
 export type DiscStyle = 'cd' | 'vinyl';
 export type AudioMode = 'studio' | 'warm' | 'direct';
 export type RegionFilter = 'all' | 'India' | 'International';
-export type AccentTint = 'rose' | 'cyan' | 'violet' | 'gold' | 'mint' | 'ice';
+type AccentTint = 'rose' | 'cyan' | 'violet' | 'gold' | 'mint' | 'ice';
 export type ShowcaseTab = 'home' | 'discover' | 'collections' | 'library';
 
 export interface Track {
